@@ -1,0 +1,90 @@
+{
+    "security.workspace.trust.untrustedFiles": "open",
+    "editor.snippetSuggestions": "none",
+    "vs-kubernetes": {
+        "vscode-kubernetes.minikube-path-mac": "/Users/ani/.vs-kubernetes/tools/minikube/darwin-arm64/minikube",
+        "vs-kubernetes.minikube-show-information-expiration": "2026-11-24T13:25:20.359Z"
+    },
+    "editor.minimap.enabled": false,
+    "[dockercompose]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.autoIndent": "advanced",
+        "editor.quickSuggestions": {
+            "other": true,
+            "comments": false,
+            "strings": true
+        },
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[github-actions-workflow]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "python.analysis.extraPaths": [],
+    "workbench.colorTheme": "Monokai",
+    "workbench.productIconTheme": "a-file-icon-vscode-product-icon-theme",
+    "workbench.iconTheme": "a-file-icon-vscode",
+    "jupyter.askForKernelRestart": false,
+    "notebook.confirmDeleteRunningCell": false,
+    "chat.checkpoints.showFileChanges": true,
+    "chat.editor.wordWrap": "on",
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "*.html": "default"
+    },
+    "chatgpt.followUpQueueMode": "queue",
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff"
+    },
+    "editor.inlineSuggest.minShowDelay": 1000, 
+    "editor.unusualLineTerminators": "auto",
+    "editor.semanticHighlighting.enabled": true,
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "scope": [
+                    "comment.line.todo",
+                    "comment.block.todo"
+                ],
+                "settings": {
+                    "foreground": "#FF8C00",
+                    "fontStyle": "bold"
+                }
+            }
+        ]
+    },
+    "git.confirmSync": false,
+    "claudeCode.preferredLocation": "panel",
+    "explorer.confirmDragAndDrop": false,
+    "python.terminal.useEnvFile": true,
+    "makefile.configureOnOpen": false,
+    "workbench.tree.indent": 20,
+    "workbench.tree.renderIndentGuides": "always",
+    "explorer.compactFolders": false,
+    "todohighlight.keywords": [
+        {
+            "text": "DONE",
+            "color": "#000000",
+            "backgroundColor": "#8db88d",
+            "isWholeLine": false
+        },
+        {
+            "text": "VERIFIED",
+            "color": "#000000",
+            "backgroundColor": "#FFFF00",
+            "isWholeLine": true
+        },
+        {
+            "text": "TODO",
+            "color": "#FF0000",
+            "backgroundColor": "transparent",
+            "isWholeLine": false
+        },
+        {
+            "text": "NOTE",
+            "color": "#000000",
+            "backgroundColor": "#00FFCC",
+            "isWholeLine": false
+        }
+    ]
+}

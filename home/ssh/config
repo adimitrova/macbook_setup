@@ -1,0 +1,15 @@
+# personal acc
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/personal_github
+    IdentitiesOnly yes
+    AddKeysToAgent yes
+
+# Azure DevOps
+Host ssh.dev.azure.com
+    HostName ssh.dev.azure.com
+    User git
+    PreferredAuthentications publickey
+    IdentityFile ~/.ssh/eneco-newlaptop
+    IdentitiesOnly yes

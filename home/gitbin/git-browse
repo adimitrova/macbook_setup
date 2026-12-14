@@ -1,0 +1,61 @@
+#!/usr/bin/env zsh
+# vim: set ft=zsh :
+
+# Open a Git remote in the browser
+
+function parsed_remote {
+    local url
+    url=$(git remote get-url -- "$1" 2>/dev/null) || return 1
+
+    case "$url" in
+        git@ssh.dev.azure.com:v3/*|ssh://git@ssh.dev.azure.com/v3/*)
+            print -r -- "${url#*v3/}" | sed -En 's#^([^/]+)/([^/]+)/([^/]+)$#https://dev.azure.com/\1/\2/_git/\3#p'
+            ;;
+        git@*:*)
+            local host_path="${url#git@}"
+            print -r -- "https://${host_path%%:*}/${${host_path#*:}%.git}"
+            ;;
+        ssh://git@github.com/*|ssh://git@ssh.github.com:443/*)
+            local repo_path="${${url#ssh://git@}#*/}"
+            print -r -- "https://github.com/${repo_path%.git}"
+            ;;
+        *)
+            print -r -- "${url%.git}"
+            ;;
+    esac
+}
+
+
+function browse {
+    if [[ -z "$1" ]]; then
+        echo -e "warning: no remote name given. Using origin as default\n"
+    fi
+
+    local remote="${1:-origin}"
+    local url="$(parsed_remote "$remote")"
+    local -a browser
+
+    if [[ -z "$url" ]]; then
+        echo "fatal: no remote with name '$remote' was found"
+        return 1
+    fi
+
+    if [[ "$OSTYPE" == darwin* ]]; then
+        browser=(open -a "Google Chrome")
+    elif command -v google-chrome > /dev/null 2>&1; then
+        browser=(google-chrome)
+    elif command -v google-chrome-stable > /dev/null 2>&1; then
+        browser=(google-chrome-stable)
+    else
+        print -r -- "fatal: Google Chrome was not found"
+        return 1
+    fi
+
+    print -r -- "Browsing to $url..."
+    if ! "${browser[@]}" "$url"; then
+        print -r -- "fatal: cannot open $url in Google Chrome"
+        return 1
+    fi
+}
+
+browse "$@"

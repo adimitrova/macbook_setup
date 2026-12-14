@@ -1,0 +1,30 @@
+[include]
+    path = ~/.work.gitconfig
+
+[includeIf "gitdir:~/DEVELOPMENT/personal/"]
+    path = ~/.personal.gitconfig
+
+[alias]
+	st = status
+	cob = checkout -b
+	co = checkout
+	unstage = reset HEAD --
+	softreset = reset --soft HEAD~
+	po = "push origin"
+	latest = for-each-ref --sort=-committerdate refs/heads/ refs/remotes --format='%(authordate:short) %(color:yellow)%(objectname:short) %(color:blue)%(refname:short)%(color:reset) | %(color:green)%(committerdate:relative)%(color:reset) => by%(color:red) %(committername)'
+	tree = log --graph --abbrev-commit --decorate --all --format=format:\"%C(202)%h%C(reset) - %C(198)%aD%C(yellow) - %an%C(reset) %C(green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n %C(white)%s%C(reset)\"
+	wta = worktree add
+	wtrm = worktree remove
+	cm = commit
+	browse = browse origin
+[credential]
+	helper = /usr/local/share/gcm-core/git-credential-manager
+	useHttpPath = true
+[credential "https://dev.azure.com"]
+	useHttpPath = true
+[pull]
+	rebase = false
+[color "status"]
+	untracked = "#FA8B75"
+	staged = orange
+	added = "#70FF70 bold"
