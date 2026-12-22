@@ -5,7 +5,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-source ~/.zshell_autocomplete/zsh-autocomplete.plugin.zsh
+if [[ -x /opt/homebrew/bin/brew ]]; then
+    export PATH="/opt/homebrew/bin:$PATH"
+fi
+brew_share="${HOMEBREW_PREFIX:-$(brew --prefix 2>/dev/null)}/share"
+[[ -r "$brew_share/zsh-autocomplete/zsh-autocomplete.plugin.zsh" ]] && source "$brew_share/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
 
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
@@ -55,7 +59,6 @@ git config --global color.status.added "#70FF70 bold"
 alias multipull="find . -mindepth 1 -maxdepth 1 -type d -print -exec git -C {} pull \;"
 # git config --global credential.helper
 
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 export UV_INDEX="https://pypi.org/simple https://$DATABRICKS_TOKEN@pkgs.dev.azure.com/enecomanagedcloud/_packaging/cdo-data/pypi/simple/"
 
 export CLAUDE_CODE_TOKEN="$(cat ~/.ssh/tokens/claude_code_token.txt)"
@@ -158,6 +161,8 @@ plugins=(
 )
 
 source $ZSH/oh-my-zsh.sh
+[[ -r "$brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && source "$brew_share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+unset brew_share
 
 # User configuration
 
@@ -200,8 +205,7 @@ export PATH=$PATH:/Applications/PyCharm.app/Contents/MacOS
 # Generated for envman. Do not edit.
 [ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 
-eval "$(pyenv init --path)"export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+command -v pyenv >/dev/null && eval "$(pyenv init --path)"
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
 
 

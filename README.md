@@ -1,9 +1,62 @@
-# macbook_setup
-My personal preferences for a new repo, run it as a script 
+# MacBook setup
+
+Run [setup_script.sh](setup_script.sh) to install development tools, copy personal configuration files and apply macOS preferences.
+
+## Set up a new Mac
+
+Copy the whole folder, including `iterm_theme.py` and the hidden files in `home/`. Open Terminal in the folder containing the script and run it as your usual user, without `sudo`.
+
+```bash
+./setup_script.sh
+```
+
+If the ZIP lost the executable permission, use `bash setup_script.sh`. The script requests admin access when needed. Review the output for failures, since later steps can still run.
+
+**Back up existing settings first.** The script overwrites matching Zsh, Powerlevel10k, Vim, Git, SSH and VS Code files. It also updates the default iTerm2 profile and sets Zsh as the login shell.
+
+## Retry only the macOS settings
+
+```bash
+./setup_script.sh --defaults-only
+```
+
+This applies Finder, menu bar, screen mirroring, scrolling, pointer speed, key repeat, Bulgarian Phonetic and Caps Lock preferences. It restarts Finder, Control Center and SystemUIServer without reinstalling tools or copying configuration files.
+
+The log shows values read back from macOS. For booleans, `1` means true and `0` means false. If a saved value matches but the change is still missing, log out and back in, then check System Settings. To postpone the process restarts, run `./setup_script.sh --defaults-only restart`.
+
+## Skip steps
+
+Pass the names of steps to **skip**. For example, this runs everything except pyenv and the two Docker installs.
+
+```bash
+./setup_script.sh pyenv docker-compose docker-desktop
+```
+
+| Area | Step names |
+| --- | --- |
+| Directories and installation | `directories`, `admin`, `homebrew`, `make` |
+| Shell and terminal | `oh-my-zsh`, `p10k`, `zsh-config`, `fonts`, `iterm2`, `login-shell`, `zsh-autocomplete`, `zsh-autosuggestions` |
+| Development tools | `vscode`, `k9s`, `pyenv`, `docker-compose`, `docker-desktop` |
+| Git, Vim and SSH | `git-aliases`, `git-browse`, `configs`, `ssh` |
+| macOS and shell startup | `defaults`, `restart`, `reload` |
+
+Skipping `admin` skips the initial password request. Individual installers may still ask for a password. The `configs` step copies Vim and Git files. The `git-aliases` step writes aliases separately.
+
+## SSH keys
+
+The `ssh` step replaces `~/.ssh/config` with [the bundled config](home/ssh/config). It checks `~/.ssh/ssh_personal_key` and `~/.ssh/ssh_work_key` independently. If either the private or public file exists for an account, generation is skipped for that account.
+
+Press **Enter** at an email prompt to skip that key. Otherwise the script creates a 4096-bit RSA key without a passphrase and prints the public key. Add only the `.pub` contents to the corresponding Git hosting account.
+
+## Terminal and prompt
+
+The script installs Oh My Zsh, Powerlevel10k, MesloLGS NF, autocomplete and autosuggestions. It starts an interactive Zsh login shell at the end when run from a terminal.
+
+The [iTerm2 helper](iterm_theme.py) applies [the color preset](home/item2_theme.itermcolors) and selects MesloLGS NF at 13 pt when the font is installed. If iTerm2 was open, quit and reopen it. If prompt symbols still show as question marks, check **Settings → Profiles → Text → Font** on the active profile.
 
 ## VS Code on macOS
 
-The files in the repo at [keybindings.json](home/vscode/keybindings.json) and [settings.json](home/vscode/settings.json) correspond to the files in `~/Library/Application Support/Code/User/`.
+The `vscode` step installs VS Code, checks the `code` command and copies [keybindings.json](home/vscode/keybindings.json) and [settings.json](home/vscode/settings.json) to `~/Library/Application Support/Code/User/`.
 
 ### Keyboard shortcuts
 

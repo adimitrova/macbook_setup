@@ -1,4 +1,5 @@
 {
+    "terminal.integrated.fontFamily": "MesloLGS NF, monospace",
     "security.workspace.trust.untrustedFiles": "open",
     "editor.snippetSuggestions": "none",
     "vs-kubernetes": {
